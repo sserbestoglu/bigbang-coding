@@ -1,0 +1,24 @@
+bin 1/8 random s0=0 M=64L: G-=-1.2780 G+=-1.2518
+   n=16: P(tau>n)=9.90e-01  window for E l - nh: [-23.069, 62.982]
+   n=32: P(tau>n)=6.43e-01  window for E l - nh: [-15.776, 21.546]
+   n=64: P(tau>n)=2.35e-02  window for E l - nh: [-2.771, -0.685]
+   n=128: P(tau>n)=4.63e-06  window for E l - nh: [-2.278, -1.252]
+   n=256: P(tau>n)=1.75e-13  window for E l - nh: [-2.278, -1.252]
+bin 1/8 sequential s0=4096 M=64L: G-=11.8068 G+=11.8309
+   n=16: P(tau>n)=3.71e-01  window for E l - nh: [3.014, 16.443]
+   n=32: P(tau>n)=1.39e-02  window for E l - nh: [10.514, 11.941]
+   n=64: P(tau>n)=0.00e+00  window for E l - nh: [10.807, 11.831]
+   n=128: P(tau>n)=0.00e+00  window for E l - nh: [10.807, 11.831]
+   n=256: P(tau>n)=0.00e+00  window for E l - nh: [10.807, 11.831]
+bin 0.3 random s0=0 M=64L: G-=0.5182 G+=0.5492
+   n=16: P(tau>n)=7.69e-01  window for E l - nh: [-14.088, 4.696]
+   n=32: P(tau>n)=4.93e-07  window for E l - nh: [-0.482, 0.549]
+   n=64: P(tau>n)=9.13e-24  window for E l - nh: [-0.482, 0.549]
+   n=128: P(tau>n)=3.13e-57  window for E l - nh: [-0.482, 0.549]
+   n=256: P(tau>n)=3.69e-124  window for E l - nh: [-0.482, 0.549]
+4ary random s0=0 M=64L: G-=-0.7931 G+=-0.7686
+   n=16: P(tau>n)=1.96e-02  window for E l - nh: [-2.212, -0.638]
+   n=32: P(tau>n)=3.00e-07  window for E l - nh: [-1.793, -0.769]
+   n=64: P(tau>n)=6.98e-17  window for E l - nh: [-1.793, -0.769]
+   n=128: P(tau>n)=3.78e-36  window for E l - nh: [-1.793, -0.769]
+   n=256: P(tau>n)=1.11e-74  window for E l - nh: [-1.793, -0.769]

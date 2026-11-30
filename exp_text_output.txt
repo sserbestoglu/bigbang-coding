@@ -1,0 +1,15 @@
+
+== Table: packets of B bytes, order-1 model trained on lcet10+plrabn12, test alice29+asyoulik, bits per byte ==
+B | packets | I_Q (ideal) | walk s0=0 | walk s0=0 random labels | walk s0=L | arithmetic 1:1 | rANS 32-bit | rANS 32-bit min. flush | Huffman (order-1, no framing) | deflate+dict | zstd+dict
+16 | 17329 | 4.287 | 4.844 | 4.209 | 5.255 | 4.228 | 6.036 | 5.693 | 4.302 | 6.167 | 12.359
+32 | 8664 | 4.266 | 4.543 | 4.227 | 4.750 | 4.236 | 5.140 | 4.969 | 4.279 | 5.578 | 9.158
+64 | 4332 | 4.255 | 4.393 | 4.236 | 4.497 | 4.240 | 4.693 | 4.607 | 4.267 | 5.250 | 6.851
+128 | 2166 | 4.249 | 4.319 | 4.240 | 4.370 | 4.242 | 4.469 | 4.425 | 4.261 | 5.026 | 5.334
+256 | 1083 | 4.247 | 4.282 | 4.241 | 4.307 | 4.243 | 4.356 | 4.334 | 4.259 | 4.783 | 4.581
+1024 | 270 | 4.244 | 4.253 | 4.243 | 4.260 | 4.243 | 4.272 | 4.266 | 4.256 | 3.939 | 3.876
+== Table: whole files, semi-static models, bits per byte (+model: type counts sent enumeratively) ==
+file | bytes | H0 | walk order-0 | walk o0 +model | H1 | walk order-1 | walk o1 +model | walk1 - I_Q (bits) | gzip -9 | bzip2 -9 | xz -9e | zstd -19
+alice29.txt | 152089 | 4.568 | 4.572 | 4.590 | 3.419 | 3.424 | 3.790 | 15.7 | 2.849 | 2.272 | 2.553 | 2.589
+asyoulik.txt | 125179 | 4.808 | 4.812 | 4.834 | 3.418 | 3.423 | 3.872 | 15.4 | 3.117 | 2.529 | 2.850 | 2.885
+lcet10.txt | 426754 | 4.669 | 4.673 | 4.680 | 3.497 | 3.502 | 3.694 | 15.5 | 2.708 | 2.019 | 2.240 | 2.275
+plrabn12.txt | 481861 | 4.531 | 4.535 | 4.542 | 3.366 | 3.371 | 3.526 | 15.7 | 3.226 | 2.417 | 2.747 | 2.780

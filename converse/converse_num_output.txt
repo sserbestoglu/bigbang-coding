@@ -1,0 +1,33 @@
+== Injectivity on A^* of the static labeled-row coder (exhaustive, n <= 10) ==
+labels=abbb s0=0: collisions of x->s_n on A^*: 1023; (s_n,K) injective: yes
+labels=abbb s0=1: collisions of x->s_n on A^*: 0; (s_n,K) injective: yes
+labels=abbb s0=4: collisions of x->s_n on A^*: 0; (s_n,K) injective: yes
+labels=abbb s0=8: collisions of x->s_n on A^*: 0; (s_n,K) injective: yes
+labels=babb s0=0: collisions of x->s_n on A^*: 1023; (s_n,K) injective: yes
+labels=babb s0=1: collisions of x->s_n on A^*: 0; (s_n,K) injective: yes
+labels=babb s0=4: collisions of x->s_n on A^*: 0; (s_n,K) injective: yes
+labels=babb s0=8: collisions of x->s_n on A^*: 0; (s_n,K) injective: yes
+labels=abcac s0=0: collisions of x->s_n on A^*: 364; (s_n,K) injective: yes
+labels=abcac s0=1: collisions of x->s_n on A^*: 0; (s_n,K) injective: yes
+labels=abcac s0=5: collisions of x->s_n on A^*: 0; (s_n,K) injective: yes
+labels=abcac s0=10: collisions of x->s_n on A^*: 0; (s_n,K) injective: yes
+
+== Window averages, binary memoryless, S = {N0,...,N0+floor(sqrt N0)} ==
+cols: p N0 |S| | Lavg-Havg (own code per n) | Lmix-Havg (length-free optimum) | bound-Havg | gap=Lmix-Lavg | 0.5log2N0
+p=0.25 N0=64 m=9 | -4.486 | -1.474 | -4.886 | 3.012 | 3.000
+p=0.25 N0=256 m=17 | -5.437 | -1.505 | -4.962 | 3.932 | 4.000
+p=0.25 N0=1024 m=33 | -6.419 | -1.527 | -4.994 | 4.891 | 5.000
+p=0.25 N0=4096 m=65 | -7.411 | -1.540 | -5.011 | 5.871 | 6.000
+p=0.11 N0=64 m=9 | -4.743 | -1.775 | -4.651 | 2.968 | 3.000
+p=0.11 N0=256 m=17 | -5.722 | -1.887 | -5.348 | 3.834 | 4.000
+p=0.11 N0=1024 m=33 | -6.709 | -1.918 | -5.378 | 4.791 | 5.000
+p=0.11 N0=4096 m=65 | -7.703 | -1.934 | -5.399 | 5.770 | 6.000
+
+== Wider windows, p=0.25: S = {N0,...,2N0} (theorem: gap >= 0.5 log2 N0 - C) ==
+N0=32 m=33 | Lavg-Havg=-4.237 Lmix-Havg=-0.144 gap=4.093 0.5log2N0=2.500
+N0=128 m=129 | Lavg-Havg=-5.198 Lmix-Havg=+0.095 gap=5.292 0.5log2N0=3.500
+N0=512 m=513 | Lavg-Havg=-6.187 Lmix-Havg=+0.213 gap=6.400 0.5log2N0=4.500
+
+== rANS (row a b b b, p_a=1/4 matched, s0=0) window average vs. length-free optimum ==
+N0=256: rANS avg E l - Havg = -0.741 (MC, 4000 draws); Lmix - Havg = -1.505; Lavg - Havg = -5.437
+N0=1024: rANS avg E l - Havg = -0.675 (MC, 4000 draws); Lmix - Havg = -1.527; Lavg - Havg = -6.419

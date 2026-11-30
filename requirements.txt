@@ -1,0 +1,5 @@
+numpy>=1.24         # collision_sim.py, exp_bitmaps.py, markov_exp.py, constant/
+zstandard>=0.22     # zstd columns (optional; columns show nan without it)
+scikit-image>=0.21  # sample binary images for exp_bitmaps.py
+matplotlib>=3.7     # excess.png in markov_exp.py
+python-flint>=0.6   # optional: fast polynomial products in levelcode/ (pure-Python fallback otherwise)

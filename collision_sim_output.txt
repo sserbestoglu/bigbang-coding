@@ -1,0 +1,93 @@
+
+=== Matrix 100x100 (10000 cells), message length n=16 bits, number of messages 2^16=65536 ===
+
+[A: small steps (1->M%7+1, 0->M%13+1), S=13]
+  messages              : 65536
+  distinct endpoints    : 48   (lossless needs 65536)
+  max lap               : 0
+  endpoint bits (lap+cell): 8  vs message: 16 bit
+  max messages per endpoint: 8910
+  example collision: 0000000000001110 and 0000000000001111 -> both end at lap 0, cell 94 (row 0, col 94); total messages ending here: 8910
+
+[B: large steps derived from M, S=1009]
+  messages              : 65536
+  distinct endpoints    : 4290   (lossless needs 65536)
+  max lap               : 1
+  endpoint bits (lap+cell): 14  vs message: 16 bit
+  max messages per endpoint: 131
+  example collision: 0000000001010001 and 0000000101001011 -> both end at lap 0, cell 7613 (row 76, col 13); total messages ending here: 131
+
+[C: very large steps, S=3K]
+  messages              : 65536
+  distinct endpoints    : 39535   (lossless needs 65536)
+  max lap               : 29
+  endpoint bits (lap+cell): 19  vs message: 16 bit
+  max messages per endpoint: 13
+  example collision: 0000101100001001 and 0001011101110011 -> both end at lap 15, cell 8321 (row 83, col 21); total messages ending here: 13
+
+[D: steps also depend on bit index i, S=1000]
+  messages              : 65536
+  distinct endpoints    : 4581   (lossless needs 65536)
+  max lap               : 1
+  endpoint bits (lap+cell): 14  vs message: 16 bit
+  max messages per endpoint: 163
+  example collision: 0000000000000011 and 0000000001111011 -> both end at lap 0, cell 8021 (row 80, col 21); total messages ending here: 163
+
+[E: doubling steps (1 -> 2^(i+1), 0 -> 1), i = 0-based index]
+  messages              : 65536
+  distinct endpoints    : 65536   (lossless needs 65536)
+  max lap               : 13
+  endpoint bits (lap+cell): 17  vs message: 16 bit
+  max messages per endpoint: 1
+
+=== Matrix 1000x1000 (1000000 cells), message length n=20 bits, number of messages 2^20=1048576 ===
+
+[A: small steps (1->M%7+1, 0->M%13+1), S=13]
+  messages              : 1048576
+  distinct endpoints    : 77   (lossless needs 1048576)
+  max lap               : 0
+  endpoint bits (lap+cell): 8  vs message: 20 bit
+  max messages per endpoint: 83144
+  example collision: 00000000010110100111 and 00000000010110101011 -> both end at lap 0, cell 121 (row 0, col 121); total messages ending here: 83144
+
+[B: large steps derived from M, S=1009]
+  messages              : 1048576
+  distinct endpoints    : 5621   (lossless needs 1048576)
+  max lap               : 0
+  endpoint bits (lap+cell): 14  vs message: 20 bit
+  max messages per endpoint: 1882
+  example collision: 00000000010001101110 and 00000000101111100101 -> both end at lap 0, cell 9969 (row 9, col 969); total messages ending here: 1882
+
+[C: very large steps, S=3K]
+  messages              : 1048576
+  distinct endpoints    : 968501   (lossless needs 1048576)
+  max lap               : 37
+  endpoint bits (lap+cell): 26  vs message: 20 bit
+  max messages per endpoint: 6
+  example collision: 00010101000000001000 and 00010111001000111010 -> both end at lap 20, cell 416297 (row 416, col 297); total messages ending here: 6
+
+[D: steps also depend on bit index i, S=1000]
+  messages              : 1048576
+  distinct endpoints    : 6338   (lossless needs 1048576)
+  max lap               : 0
+  endpoint bits (lap+cell): 14  vs message: 20 bit
+  max messages per endpoint: 1925
+  example collision: 00000000001000101011 and 00000000001001100111 -> both end at lap 0, cell 10803 (row 10, col 803); total messages ending here: 1925
+
+[E: doubling steps (1 -> 2^(i+1), 0 -> 1), i = 0-based index]
+  messages              : 1048576
+  distinct endpoints    : 1048576   (lossless needs 1048576)
+  max lap               : 2
+  endpoint bits (lap+cell): 21  vs message: 20 bit
+  max messages per endpoint: 1
+
+=== Backward-decoding test: 100x100, n=12, rule B (most crowded endpoint) ===
+Receiver is given: lap 0, cell 6587, length 12
+Valid bit strings reaching t=0: 16
+  010101010100
+  010101000010
+  011001011110
+  011101101110
+  001010010010
+  ... (+11 more)
+All obey the rule; the receiver cannot tell which was sent.

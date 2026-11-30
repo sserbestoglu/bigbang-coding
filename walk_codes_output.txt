@@ -1,0 +1,35 @@
+== Exhaustive checks ==
+labelled walk, sequential spread, s0= 0, n=14: lossless=True
+labelled walk, sequential spread, s0= 1, n=14: lossless=True
+labelled walk, sequential spread, s0= 8, n=14: lossless=True
+labelled walk, sequential spread, s0=16, n=14: lossless=True
+labelled walk, random     spread, s0= 0, n=14: lossless=True
+labelled walk, random     spread, s0= 1, n=14: lossless=True
+labelled walk, random     spread, s0= 8, n=14: lossless=True
+labelled walk, random     spread, s0=16, n=14: lossless=True
+Pascal walk, n=14: lossless, bijection onto [0,2^n)=True, ranks sorted by weight=True
+
+== Sandwich table: labelled-matrix walk, n = 10000, L = 4096, s0 = L ==
+p1 | spread | n(H+D) | I_q(x) | endpoint bits | bits - I_q | bound (s0-L)/Q < s < (s0+L)/Q holds | lossless
+0.5 | sequential | 10000 | 10000.0 | 10013 | 13.0 | True | True
+0.5 | random | 10000 | 10000.0 | 10013 | 13.0 | True | True
+0.25 | sequential | 8113 | 8204.7 | 8217 | 12.3 | True | True
+0.25 | random | 8113 | 8204.7 | 8217 | 12.3 | True | True
+0.1 | sequential | 4690 | 4728.0 | 4740 | 12.0 | True | True
+0.1 | random | 4690 | 4728.0 | 4740 | 12.0 | True | True
+0.01 | sequential | 808 | 867.6 | 879 | 11.4 | True | True
+0.01 | random | 808 | 867.6 | 880 | 12.4 | True | True
+
+== Sandwich stress test: 2000 random messages per row, log2(s_n*Q(x)) range vs [log2(s0-L), log2(s0+L)] ==
+p1=0.3 L=64 sequential s0=   128: observed [6.587, 7.084]  bound (6.000, 7.585)  ok=True
+p1=0.3 L=64 sequential s0=  1024: observed [9.969, 10.004]  bound (9.907, 10.087)  ok=True
+p1=0.3 L=64 random     s0=   128: observed [6.980, 7.021]  bound (6.000, 7.585)  ok=True
+p1=0.3 L=64 random     s0=  1024: observed [9.996, 10.002]  bound (9.907, 10.087)  ok=True
+p1=0.05 L=256 sequential s0=   512: observed [8.630, 9.023]  bound (8.000, 9.585)  ok=True
+p1=0.05 L=256 sequential s0=  4096: observed [11.949, 12.004]  bound (11.907, 12.087)  ok=True
+p1=0.05 L=256 random     s0=   512: observed [8.946, 9.006]  bound (8.000, 9.585)  ok=True
+p1=0.05 L=256 random     s0=  4096: observed [11.992, 12.001]  bound (11.907, 12.087)  ok=True
+p1=0.01 L=4096 sequential s0=  8192: observed [12.635, 13.001]  bound (12.000, 13.585)  ok=True
+p1=0.01 L=4096 sequential s0= 65536: observed [15.957, 16.000]  bound (15.907, 16.087)  ok=True
+p1=0.01 L=4096 random     s0=  8192: observed [12.996, 13.000]  bound (12.000, 13.585)  ok=True
+p1=0.01 L=4096 random     s0= 65536: observed [16.000, 16.000]  bound (15.907, 16.087)  ok=True
